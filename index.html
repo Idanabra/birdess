@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BIRD Executive Summary – V-05/2024</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Arial,sans-serif}
+:root{
+  --blue:#0a6ed1;--blue-dark:#1b4f8a;--blue-mid:#1a5fa8;--blue-light:#e8f1fb;
+  --white:#fff;--bg:#f5f6f8;--border:#d9dde7;--text:#32363a;--muted:#6a6d70;
+  --input-bg:#fff;--yellow:#fffde7;--row:#f7f9fc;--accent:#0040b0
+}
+body{background:var(--bg);color:var(--text);font-size:13px;min-height:100vh}
+
+/* Top Shell */
+.topbar{background:var(--blue-dark);color:#fff;display:flex;align-items:center;gap:16px;padding:0 20px;height:48px;position:sticky;top:0;z-index:100}
+.topbar .logo{font-size:15px;font-weight:600;letter-spacing:.5px}
+.topbar .sep{opacity:.4;font-size:18px}
+.topbar .bc{font-size:12px;color:rgba(255,255,255,.65)}
+.topbar-actions{margin-left:auto;display:flex;gap:8px}
+.topbar-actions button{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#fff;padding:5px 14px;border-radius:4px;font-size:12px;cursor:pointer;transition:.15s}
+.topbar-actions button:hover{background:rgba(255,255,255,.25)}
+.topbar-actions .btn-save{background:var(--blue);border-color:var(--blue)}
+
+/* Page header */
+.page-header{background:#fff;border-bottom:1px solid var(--border);padding:14px 28px;display:flex;align-items:center;gap:12px}
+.page-header h1{font-size:17px;font-weight:600;color:var(--blue-dark)}
+.badge{background:var(--blue-light);color:var(--blue);font-size:11px;font-weight:600;padding:3px 10px;border-radius:12px;border:1px solid #b5d0f0}
+
+/* Layout */
+.content{max-width:1100px;margin:24px auto;padding:0 20px 60px}
+.section-card{background:#fff;border:1px solid var(--border);border-radius:6px;margin-bottom:20px;overflow:hidden}
+.section-header{background:var(--blue-dark);color:#fff;padding:10px 20px;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.3px}
+.section-header .sec-num{background:rgba(255,255,255,.2);border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0}
+.section-body{padding:20px}
+
+/* Grid helpers */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.span-2{grid-column:span 2}
+.span-3{grid-column:span 3}
+
+/* Form fields */
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+.field input,.field textarea,.field select{border:1px solid var(--border);border-radius:4px;padding:7px 10px;font-size:13px;color:var(--text);background:var(--input-bg);outline:none;transition:.15s;width:100%}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--blue);box-shadow:0 0 0 2px rgba(10,110,209,.12)}
+.field input.money{background:var(--yellow)}
+.field textarea{resize:vertical;min-height:90px;line-height:1.5}
+.field .hint{font-size:11px;color:var(--muted);font-style:italic}
+
+/* Two-company table */
+.company-grid{display:grid;grid-template-columns:220px 1fr 1fr;border:1px solid var(--border);border-radius:5px;overflow:hidden}
+.cg-cell{padding:9px 14px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);font-size:12.5px;display:flex;align-items:center}
+.cg-cell:last-child{border-right:none}
+.cg-header{background:var(--blue-mid);color:#fff;font-weight:600;font-size:12px;text-align:center;justify-content:center;padding:10px 14px}
+.cg-label{background:var(--row);color:var(--muted);font-size:12px;font-weight:500}
+.cg-cell:nth-last-child(-n+3){border-bottom:none}
+.cg-cell input{border:none;background:transparent;font-size:12.5px;color:var(--text);width:100%;outline:none;padding:0}
+.cg-cell input:focus{background:var(--yellow);border-radius:3px;padding:2px 4px}
+
+/* Relationship row */
+.rel-row{display:flex;gap:20px;align-items:center;padding:10px 14px;background:var(--row);border-top:1px solid var(--border)}
+.rel-row label{font-size:12.5px;color:var(--text);display:flex;align-items:center;gap:6px;cursor:pointer}
+.rel-row input[type=radio]{accent-color:var(--blue);width:14px;height:14px}
+
+/* Project info */
+.proj-fields{display:grid;grid-template-columns:1fr 160px 160px;gap:0}
+.proj-fields .pf{padding:10px 14px;border-right:1px solid var(--border);border-bottom:1px solid var(--border)}
+.proj-fields .pf:last-child{border-right:none}
+.proj-fields .pf label{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;display:block;margin-bottom:5px}
+.proj-fields .pf input{border:1px solid var(--border);border-radius:4px;padding:6px 10px;font-size:13px;width:100%;outline:none}
+.proj-fields .pf input:focus{border-color:var(--blue);box-shadow:0 0 0 2px rgba(10,110,209,.12)}
+
+/* Narrative sections */
+.narrative{display:flex;flex-direction:column;gap:16px}
+.narr-item{border:1px solid var(--border);border-radius:5px;overflow:hidden}
+.narr-title{background:var(--blue-light);padding:9px 14px;font-size:12.5px;font-weight:600;color:var(--blue-dark);border-bottom:1px solid #b5d0f0}
+.narr-hint{padding:6px 14px;background:#fafafa;font-size:11.5px;color:var(--muted);font-style:italic;border-bottom:1px solid var(--border);line-height:1.4}
+.narr-body{padding:10px}
+.narr-body textarea{border:none;width:100%;font-size:13px;color:var(--text);resize:vertical;min-height:80px;outline:none;background:transparent;line-height:1.5}
+.narr-body textarea:focus{background:var(--yellow);border-radius:4px;padding:6px}
+
+/* Commercial table */
+.comm-table{width:100%;border-collapse:collapse}
+.comm-table th{background:var(--blue-mid);color:#fff;padding:9px 12px;font-size:12px;font-weight:600;text-align:left;border:1px solid #1a5fa8}
+.comm-table td{border:1px solid var(--border);padding:6px 10px}
+.comm-table tr:nth-child(even) td{background:var(--row)}
+.comm-table td input{border:none;background:transparent;font-size:12.5px;width:100%;outline:none;text-align:right}
+.comm-table td input:focus{background:var(--yellow);border-radius:3px;padding:2px 5px}
+.comm-table .label-col{font-size:12px;color:var(--muted);font-weight:500}
+
+/* Signature blocks */
+.sig-grid{display:grid;grid-template-columns:180px 1fr 1fr;border:1px solid var(--border);border-radius:5px;overflow:hidden}
+.sg-cell{padding:8px 14px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);display:flex;align-items:center}
+.sg-cell:last-child{border-right:none}
+.sg-cell:nth-last-child(-n+3){border-bottom:none}
+.sg-label{background:var(--row);font-size:12px;font-weight:500;color:var(--muted)}
+.sg-header{background:var(--blue-mid);color:#fff;font-weight:600;font-size:12px;text-align:center;justify-content:center;padding:10px 14px}
+.sg-cell input{border:none;background:transparent;font-size:12.5px;color:var(--text);width:100%;outline:none}
+.sg-cell input:focus{background:var(--yellow);border-radius:3px;padding:2px 4px}
+
+/* Footer note */
+.footer-note{background:#fff3e0;border:1px solid #ffe0b2;border-radius:5px;padding:12px 16px;font-size:12px;color:#7a5000;font-style:italic;margin-top:8px}
+
+/* Signature pad */
+.sig-pad-wrap{display:flex;flex-direction:column;gap:4px}
+.sig-canvas{border:1.5px dashed var(--border);border-radius:4px;background:#fafcff;cursor:crosshair;display:block;width:100%;touch-action:none}
+.sig-canvas.active{border-color:var(--blue);border-style:solid;background:#f0f6ff}
+.sig-pad-actions{display:flex;align-items:center;justify-content:space-between}
+.sig-hint{font-size:10.5px;color:var(--muted);font-style:italic}
+.sig-clear{background:none;border:1px solid var(--border);border-radius:3px;padding:2px 10px;font-size:11px;color:var(--muted);cursor:pointer;transition:.15s}
+.sig-clear:hover{border-color:var(--blue);color:var(--blue)}
+
+/* Version stamp */
+.version-stamp{background:var(--blue-light);border:1px solid #b5d0f0;border-radius:5px;padding:10px 16px;font-size:12px;color:var(--blue-dark);font-weight:500;margin-bottom:20px;display:flex;align-items:center;gap:8px}
+.version-stamp span{color:var(--muted);font-weight:400}
+
+/* Reg IDs */
+.reg-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--border);border-radius:5px;overflow:hidden}
+.reg-cell{padding:9px 14px;border-right:1px solid var(--border);display:flex;align-items:center;gap:12px}
+.reg-cell:last-child{border-right:none}
+.reg-cell label{font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap;min-width:200px}
+.reg-cell input{border:1px solid var(--border);border-radius:4px;padding:6px 10px;font-size:13px;width:100%;outline:none}
+.reg-cell input:focus{border-color:var(--blue);box-shadow:0 0 0 2px rgba(10,110,209,.12)}
+</style>
+</head>
+<body>
+
+<!-- Top Bar -->
+<div class="topbar">
+  <span class="bc">BIRD Foundation &rsaquo; Executive Summary &rsaquo; New Proposal</span>
+  <div class="topbar-actions">
+    <button onclick="window.print()">Print / PDF</button>
+    <button class="btn-save" onclick="saveForm()">Save Draft</button>
+  </div>
+</div>
+
+<!-- Page Header -->
+<div class="page-header">
+  <img id="bird-logo" style="height:70px;width:auto;flex-shrink:0" alt="BIRD Foundation" src="data:image/webp;base64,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">
+  <div style="width:1px;height:50px;background:var(--border);margin:0 16px;flex-shrink:0"></div>
+  <div>
+    <h1 style="font-size:18px;font-weight:700;color:var(--blue-dark);line-height:1.2">Executive Summary</h1>
+    <div style="font-size:12px;color:var(--muted);margin-top:3px">Israel-U.S. Binational Industrial Research and Development Foundation</div>
+  </div>
+</div>
+
+<div class="content">
+
+  <!-- Note -->
+  <div class="version-stamp">
+    📋 BIRD Project Proposal &nbsp;|&nbsp; <span>All yellow-highlighted fields are mandatory inputs</span>
+  </div>
+
+  <!-- SECTION 1: Company Information -->
+  <div class="section-card">
+    <div class="section-header">
+      <div class="sec-num">1</div>
+      Company Information
+    </div>
+    <div class="section-body">
+
+      <div class="company-grid">
+        <div class="cg-cell cg-header"></div>
+        <div class="cg-cell cg-header">Israeli Company</div>
+        <div class="cg-cell cg-header">U.S. Company</div>
+
+        <div class="cg-cell cg-label">Full company name<br><span style="font-size:11px;font-weight:400">(as on Certificate of Incorporation)</span></div>
+        <div class="cg-cell"><input type="text" placeholder="Enter Israeli company name"></div>
+        <div class="cg-cell"><input type="text" placeholder="Enter U.S. company name"></div>
+
+        <div class="cg-cell cg-label">Company headquarters address<br><span style="font-size:11px;font-weight:400">(full street, city, state/country, zip)</span></div>
+        <div class="cg-cell"><input type="text" placeholder="Street, City, Zip Code"></div>
+        <div class="cg-cell"><input type="text" placeholder="Street, City, State, Zip Code"></div>
+
+        <div class="cg-cell cg-label">Company website</div>
+        <div class="cg-cell"><input type="url" placeholder="www."></div>
+        <div class="cg-cell"><input type="url" placeholder="www."></div>
+
+        <div class="cg-cell cg-label">Year established</div>
+        <div class="cg-cell"><input type="number" placeholder="e.g. 2010" min="1900" max="2099"></div>
+        <div class="cg-cell"><input type="number" placeholder="e.g. 2010" min="1900" max="2099"></div>
+
+        <div class="cg-cell cg-label">Revenues – most recent fiscal year</div>
+        <div class="cg-cell"><input type="text" placeholder="$ million" style="background:var(--yellow)"></div>
+        <div class="cg-cell"><input type="text" placeholder="$ million" style="background:var(--yellow)"></div>
+
+        <div class="cg-cell cg-label">Increase / (Decrease) over previous year</div>
+        <div class="cg-cell"><input type="text" placeholder="%"></div>
+        <div class="cg-cell"><input type="text" placeholder="%"></div>
+
+        <div class="cg-cell cg-label">Number of employees</div>
+        <div class="cg-cell"><input type="number" placeholder="e.g. 150"></div>
+        <div class="cg-cell"><input type="number" placeholder="e.g. 150"></div>
+
+        <div class="cg-cell cg-label">Ownership</div>
+        <div class="cg-cell">
+          <select style="border:none;background:transparent;font-size:12.5px;width:100%;color:var(--text);outline:none">
+            <option value="">Select...</option>
+            <option>Public</option>
+            <option>Private</option>
+          </select>
+        </div>
+        <div class="cg-cell">
+          <select style="border:none;background:transparent;font-size:12.5px;width:100%;color:var(--text);outline:none">
+            <option value="">Select...</option>
+            <option>Public</option>
+            <option>Private</option>
+          </select>
+        </div>
+
+        <div class="cg-cell cg-label">% ownership by the other company</div>
+        <div class="cg-cell"><input type="text" placeholder="0%"></div>
+        <div class="cg-cell"><input type="text" placeholder="0%"></div>
+
+        <div class="cg-cell cg-label">For private companies: list of investors<br><span style="font-size:11px;font-weight:400">(may be sent to BIRD separately)</span></div>
+        <div class="cg-cell"><input type="text" placeholder="Investor names or 'See attached'"></div>
+        <div class="cg-cell"><input type="text" placeholder="Investor names or 'See attached'"></div>
+
+        <div class="cg-cell cg-label">Number of previous BIRD projects</div>
+        <div class="cg-cell"><input type="number" min="0" placeholder="0"></div>
+        <div class="cg-cell"><input type="number" min="0" placeholder="0"></div>
+      </div>
+
+      <!-- Relationship -->
+      <div class="rel-row" style="margin-top:1px;border-radius:0 0 5px 5px">
+        <strong style="font-size:12.5px;margin-right:8px">Relationship of companies:</strong>
+        <label><input type="radio" name="rel" value="parent"> Parent / Subsidiary</label>
+        <label><input type="radio" name="rel" value="common"> Common Ownership</label>
+        <label><input type="radio" name="rel" value="none" checked> No Common Relationship</label>
+        <label><input type="radio" name="rel" value="other"> Other</label>
+        <input type="text" placeholder="Specify other..." style="border:1px solid var(--border);border-radius:4px;padding:4px 8px;font-size:12px;width:180px;margin-left:6px">
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: Registration -->
+  <div class="section-card">
+    <div class="section-header">
+      <div class="sec-num">2</div>
+      Registration &amp; Identification Numbers
+    </div>
+    <div class="section-body">
+      <div class="reg-grid">
+        <div class="reg-cell">
+          <label>Israeli Company Registration Number</label>
+          <input type="text" placeholder="e.g. 514xxxxxxx">
+        </div>
+        <div class="reg-cell">
+          <label>U.S. Company DUNS Number</label>
+          <input type="text" placeholder="e.g. xx-xxx-xxxx">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3: Project Overview -->
+  <div class="section-card">
+    <div class="section-header">
+      <div class="sec-num">3</div>
+      Project Overview
+    </div>
+    <div class="section-body">
+      <div class="proj-fields" style="border:1px solid var(--border);border-radius:5px;overflow:hidden">
+        <div class="pf">
+          <label>Expected Project Title</label>
+          <input type="text" placeholder="Enter the project title..." style="background:var(--yellow)">
+        </div>
+        <div class="pf">
+          <label>Estimated Project Budget</label>
+          <input type="text" placeholder="$" style="background:var(--yellow)">
+        </div>
+        <div class="pf" style="border-right:none">
+          <label>Expected Duration</label>
+          <input type="text" placeholder="__ months" style="background:var(--yellow)">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4: Narrative -->
+  <div class="section-card">
+    <div class="section-header">
+      <div class="sec-num">4</div>
+      Proposal Narrative
+    </div>
+    <div class="section-body">
+      <div class="narrative">
+
+        <div class="narr-item">
+          <div class="narr-title">4.1 &nbsp; Abstract</div>
+          <div class="narr-hint">A summary, no more than 20 lines, describing the essence of the project and its expected outcome. The abstract should be self-explanatory to someone with no previous knowledge in the field.</div>
+          <div class="narr-body"><textarea rows="6" placeholder="Enter abstract here..."></textarea></div>
+        </div>
+
+        <div class="narr-item">
+          <div class="narr-title">4.2 &nbsp; Company Background</div>
+          <div class="narr-hint">Describe the major technical, marketing, and financial assets of each company relevant to the project's completion and commercialization. Describe characteristics that make each a strong strategic partner.</div>
+          <div class="narr-body"><textarea rows="5" placeholder="Describe company backgrounds..."></textarea></div>
+        </div>
+
+        <div class="narr-item">
+          <div class="narr-title">4.3 &nbsp; The Innovation</div>
+          <div class="narr-hint">Provide a concise description of the product/technology to be developed, its uniqueness, its innovation, and how it satisfies currently unmet market needs.</div>
+          <div class="narr-body"><textarea rows="5" placeholder="Describe the innovation..."></textarea></div>
+        </div>
+
+        <div class="narr-item">
+          <div class="narr-title">4.4 &nbsp; Collaborative Relationship</div>
+          <div class="narr-hint">Describe the anticipated role of each company during development and commercialization. Indicate how the budget splits, where non-BIRD funding comes from, and profit/benefits sharing arrangements.</div>
+          <div class="narr-body"><textarea rows="5" placeholder="Describe the collaborative arrangement..."></textarea></div>
+        </div>
+
+        <div class="narr-item">
+          <div class="narr-title">4.5 &nbsp; Commercial Potential</div>
+          <div class="narr-hint">State the estimated market size, expected market share after 1–3 years, and estimated direct sales revenue for each of the first 3 years of commercialization. Indicate sources used.</div>
+          <div class="narr-body"><textarea rows="4" placeholder="Describe commercial potential and market analysis..."></textarea></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 5: Commercial Forecast -->
+  <div class="section-card">
+    <div class="section-header">
+      <div class="sec-num">5</div>
+      Commercial Forecast
+    </div>
+    <div class="section-body">
+      <table class="comm-table">
+        <thead>
+          <tr>
+            <th style="width:55%">Calendar Year</th>
+            <th>20<input type="text" id="yr1" style="width:36px;background:rgba(255,255,255,.2);border:none;border-bottom:1px solid rgba(255,255,255,.5);color:#fff;font-weight:600;font-size:12px;outline:none;text-align:center;padding:1px 3px" placeholder="xx" oninput="syncYears()"></th>
+            <th>20<input type="text" id="yr2" style="width:36px;background:rgba(255,255,255,.2);border:none;border-bottom:1px solid rgba(255,255,255,.5);color:#fff;font-weight:600;font-size:12px;outline:none;text-align:center;padding:1px 3px" placeholder="xx" oninput="syncYears()"></th>
+            <th>20<input type="text" id="yr3" style="width:36px;background:rgba(255,255,255,.2);border:none;border-bottom:1px solid rgba(255,255,255,.5);color:#fff;font-weight:600;font-size:12px;outline:none;text-align:center;padding:1px 3px" placeholder="xx" oninput="syncYears()"></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="label-col">Target market size for developed product (M$)</td>
+            <td><input type="text" placeholder="—"></td>
+            <td><input type="text" placeholder="—"></td>
+            <td><input type="text" placeholder="—"></td>
+          </tr>
+          <tr>
+            <td class="label-col">Estimated market share (%)</td>
+            <td><input type="text" placeholder="—"></td>
+            <td><input type="text" placeholder="—"></td>
+            <td><input type="text" placeholder="—"></td>
+          </tr>
+          <tr>
+            <td class="label-col">Estimated sales quantity (units)</td>
+            <td><input type="text" placeholder="—"></td>
+            <td><input type="text" placeholder="—"></td>
+            <td><input type="text" placeholder="—"></td>
+          </tr>
+          <tr>
+            <td class="label-col">Estimated representative unit price ($/unit)</td>
+            <td><input type="text" placeholder="—"></td>
+            <td><input type="text" placeholder="—"></td>
+            <td><input type="text" placeholder="—"></td>
+          </tr>
+          <tr>
+            <td class="label-col">Estimated sales revenue (K$)</td>
+            <td><input type="text" placeholder="—" style="background:var(--yellow)" id="rev1" oninput="calcCumul()"></td>
+            <td><input type="text" placeholder="—" style="background:var(--yellow)" id="rev2" oninput="calcCumul()"></td>
+            <td><input type="text" placeholder="—" style="background:var(--yellow)" id="rev3" oninput="calcCumul()"></td>
+          </tr>
+          <tr style="font-weight:600">
+            <td class="label-col" style="font-weight:600;color:var(--blue-dark)">Estimated cumulative sales revenue (K$)</td>
+            <td><input type="text" id="cum1" placeholder="0" readonly style="font-weight:600;color:var(--blue-dark)"></td>
+            <td><input type="text" id="cum2" placeholder="0" readonly style="font-weight:600;color:var(--blue-dark)"></td>
+            <td><input type="text" id="cum3" placeholder="0" readonly style="font-weight:600;color:var(--blue-dark)"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- SECTION 6: Authorized Signatories -->
+  <div class="section-card">
+    <div class="section-header">
+      <div class="sec-num">6</div>
+      Authorized Company Officials
+    </div>
+    <div class="section-body">
+      <div class="sig-grid">
+        <div class="sg-cell sg-header"></div>
+        <div class="sg-cell sg-header">Israeli Company</div>
+        <div class="sg-cell sg-header">U.S. Company</div>
+
+        <div class="sg-cell sg-label">Signature</div>
+        <div class="sg-cell" style="padding:10px"><div class="sig-pad-wrap"><canvas class="sig-canvas" id="sig6-il" width="260" height="70"></canvas><div class="sig-pad-actions"><span class="sig-hint">Draw your signature</span><button class="sig-clear" onclick="clearSig('sig6-il')">Clear</button></div></div></div>
+        <div class="sg-cell" style="padding:10px"><div class="sig-pad-wrap"><canvas class="sig-canvas" id="sig6-us" width="260" height="70"></canvas><div class="sig-pad-actions"><span class="sig-hint">Draw your signature</span><button class="sig-clear" onclick="clearSig('sig6-us')">Clear</button></div></div></div>
+
+        <div class="sg-cell sg-label">Typed Name</div>
+        <div class="sg-cell"><input type="text" placeholder="Full name"></div>
+        <div class="sg-cell"><input type="text" placeholder="Full name"></div>
+
+        <div class="sg-cell sg-label">Title</div>
+        <div class="sg-cell"><input type="text" placeholder="Job title"></div>
+        <div class="sg-cell"><input type="text" placeholder="Job title"></div>
+
+        <div class="sg-cell sg-label">Date</div>
+        <div class="sg-cell"><input type="date"></div>
+        <div class="sg-cell"><input type="date"></div>
+
+        <div class="sg-cell sg-label">Telephone</div>
+        <div class="sg-cell"><input type="tel" placeholder="+972 ..."></div>
+        <div class="sg-cell"><input type="tel" placeholder="+1 ..."></div>
+
+        <div class="sg-cell sg-label">Email Address</div>
+        <div class="sg-cell"><input type="email" placeholder="name@company.com"></div>
+        <div class="sg-cell"><input type="email" placeholder="name@company.com"></div>
+
+        <div class="sg-cell sg-label">Cell Phone</div>
+        <div class="sg-cell"><input type="tel" placeholder="+972 ..."></div>
+        <div class="sg-cell"><input type="tel" placeholder="+1 ..."></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 7: Contact Person -->
+  <div class="section-card">
+    <div class="section-header">
+      <div class="sec-num">7</div>
+      Contact Person Details
+    </div>
+    <div class="section-body">
+      <div class="sig-grid">
+        <div class="sg-cell sg-header"></div>
+        <div class="sg-cell sg-header">Israeli Company</div>
+        <div class="sg-cell sg-header">U.S. Company</div>
+
+        <div class="sg-cell sg-label">Signature</div>
+        <div class="sg-cell" style="padding:10px"><div class="sig-pad-wrap"><canvas class="sig-canvas" id="sig7-il" width="260" height="70"></canvas><div class="sig-pad-actions"><span class="sig-hint">Draw your signature</span><button class="sig-clear" onclick="clearSig('sig7-il')">Clear</button></div></div></div>
+        <div class="sg-cell" style="padding:10px"><div class="sig-pad-wrap"><canvas class="sig-canvas" id="sig7-us" width="260" height="70"></canvas><div class="sig-pad-actions"><span class="sig-hint">Draw your signature</span><button class="sig-clear" onclick="clearSig('sig7-us')">Clear</button></div></div></div>
+
+        <div class="sg-cell sg-label">Typed Name</div>
+        <div class="sg-cell"><input type="text" placeholder="Full name"></div>
+        <div class="sg-cell"><input type="text" placeholder="Full name"></div>
+
+        <div class="sg-cell sg-label">Title</div>
+        <div class="sg-cell"><input type="text" placeholder="Job title"></div>
+        <div class="sg-cell"><input type="text" placeholder="Job title"></div>
+
+        <div class="sg-cell sg-label">Date</div>
+        <div class="sg-cell"><input type="date"></div>
+        <div class="sg-cell"><input type="date"></div>
+
+        <div class="sg-cell sg-label">Telephone</div>
+        <div class="sg-cell"><input type="tel" placeholder="+972 ..."></div>
+        <div class="sg-cell"><input type="tel" placeholder="+1 ..."></div>
+
+        <div class="sg-cell sg-label">Email Address</div>
+        <div class="sg-cell"><input type="email" placeholder="name@company.com"></div>
+        <div class="sg-cell"><input type="email" placeholder="name@company.com"></div>
+
+        <div class="sg-cell sg-label">Cell Phone</div>
+        <div class="sg-cell"><input type="tel" placeholder="+972 ..."></div>
+        <div class="sg-cell"><input type="tel" placeholder="+1 ..."></div>
+      </div>
+
+      <div class="footer-note" style="margin-top:16px">
+        ⚠️ Signatures above do not constitute a legal commitment on the part of either party to undertake the project herein described. Such commitment, if made, will be subject to a separate agreement.
+      </div>
+    </div>
+  </div>
+
+</div><!-- .content -->
+
+<script>
+/* ── Signature pad ── */
+(function(){
+  var pads={};
+  function initPad(id){
+    var canvas=document.getElementById(id);
+    if(!canvas||pads[id])return;
+    var ctx=canvas.getContext('2d');
+    ctx.strokeStyle='#1b4f8a';ctx.lineWidth=2;ctx.lineCap='round';ctx.lineJoin='round';
+    var drawing=false,lx=0,ly=0;
+    function pos(e){
+      var r=canvas.getBoundingClientRect();
+      if(e.touches){return{x:e.touches[0].clientX-r.left,y:e.touches[0].clientY-r.top};}
+      return{x:e.clientX-r.left,y:e.clientY-r.top};
+    }
+    function start(e){e.preventDefault();drawing=true;var p=pos(e);lx=p.x;ly=p.y;
+      ctx.beginPath();ctx.arc(p.x,p.y,1,0,Math.PI*2);ctx.fillStyle='#1b4f8a';ctx.fill();
+      canvas.classList.add('active');}
+    function move(e){e.preventDefault();if(!drawing)return;var p=pos(e);
+      ctx.beginPath();ctx.moveTo(lx,ly);ctx.lineTo(p.x,p.y);ctx.stroke();lx=p.x;ly=p.y;}
+    function end(e){drawing=false;canvas.classList.remove('active');}
+    canvas.addEventListener('mousedown',start);canvas.addEventListener('mousemove',move);
+    canvas.addEventListener('mouseup',end);canvas.addEventListener('mouseleave',end);
+    canvas.addEventListener('touchstart',start,{passive:false});
+    canvas.addEventListener('touchmove',move,{passive:false});
+    canvas.addEventListener('touchend',end);
+    pads[id]=ctx;
+  }
+  window.clearSig=function(id){
+    var canvas=document.getElementById(id);
+    if(!canvas)return;
+    var ctx=canvas.getContext('2d');
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+  };
+  window.addEventListener('load',function(){
+    ['sig6-il','sig6-us','sig7-il','sig7-us'].forEach(initPad);
+  });
+})();
+
+function calcCumul(){
+  var v1=parseFloat(document.getElementById('rev1').value)||0;
+  var v2=parseFloat(document.getElementById('rev2').value)||0;
+  var v3=parseFloat(document.getElementById('rev3').value)||0;
+  document.getElementById('cum1').value=v1||'';
+  document.getElementById('cum2').value=(v1+v2)||'';
+  document.getElementById('cum3').value=(v1+v2+v3)||'';
+}
+function saveForm(){
+  var btn=document.querySelector('.btn-save');
+  btn.textContent='Saved ✓';
+  btn.style.background='#0c7240';
+  setTimeout(function(){btn.textContent='Save Draft';btn.style.background='var(--blue)'},2000);
+}
+</script>
+</body>
+</html>
